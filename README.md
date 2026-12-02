@@ -51,7 +51,7 @@ LIMIT 10;
 | 7564126 | 708 | 2010-01-23 19:45:00 UTC | \$575.82 | Swipe Transaction | Bad PIN |
 | 7536966 | 1168 | 2010-01-16 19:43:00 UTC | \$531.24 | Online Transaction | Insufficient Balance |
 
-> 💡 **Key Takeaway:** Only two transactions over $500 failed—one due to an incorrect PIN (Bad PIN) and another from Insufficient Balance. Flagging these helps separate potential fraud attempts from routine credit limit declines.
+> 💡 **Key Takeaway:** Two transactions above $500 had recorded errors, highlighting the importance of monitoring high-value failed transactions. Further investigation would be needed to identify potential fraud.
 
 ---
 
@@ -85,11 +85,11 @@ ORDER BY
 | Swipe Transaction | \$7,257,508.72 | \$4,004.73 | -\$500.00 |
 | Online Transaction | \$1,256,046.78 | \$3,975.45 | -\$498.00 |
 
-> 💡 **Key Takeaway:** Swipe Transaction makes up the bulk of spending at $7.26M (nearly 6x higher than online). The negative minimums (-$500 and -$498) show refunds, which is why I filtered amount > 0 in later queries to isolate actual purchases.
+> 💡 **Key Takeaway:** Swipe transactions accounted for the largest transaction volume, with total spending of approximately $7.26M.
 
 ---
 
-### 3. Credit Limit Distribution by Card Brand and Type
+### 3. Recorded Card Limit Distribution by Card Brand and Type
 **Business Question:** Excluding cards compromised on the dark web (`card_on_dark_web = FALSE`), what is the total credit limit, highest credit limit, and lowest credit limit across different card brands (`card_brand`) and card types (`card_type`)?
 
 <details>
@@ -127,12 +127,12 @@ ORDER BY
 | Mastercard | Debit (Prepaid) | \$24,810 | \$130 | \$0 |
 | Visa | Debit (Prepaid) | \$12,441 | \$145 | \$0 |
 
-> 💡 **Key Takeaway:** Standard Debit cards hold most of the total available limits (led by Mastercard at $40.05M), while Prepaid Debit cards are strictly capped at $130–$145. Minimum limits of $0 indicate accounts with zero balance or unactivated cards.
+> 💡 **Key Takeaway:** Mastercard Debit cards had the highest aggregated recorded limit values. The meaning of the credit_limit field for debit cards requires further verification. Minimum limits of $0 indicate accounts with zero balance or unactivated cards.
 
 
 ---
 
-### 4. Active User Spending Analysis by Gender and Merchant Category
+### 4. Spending Analysis by Gender and Merchant Category
 **Business Question:** For active users with valid transactions (amount > $0), what is the total spending and single highest purchase across different genders (`gender`) and merchant category codes (`mcc`)? Return the top 10 highest-spending combinations.
 
 <details>
@@ -183,12 +183,12 @@ LIMIT 10;
 | Male | 5499 | Miscellaneous Food Stores | \$291,515.76 | \$180.78 |
 | Male | 5300 | Wholesale Clubs | \$283,492.49 | \$1,570.60 |
 
-> 💡 **Key Takeaway:** Spending patterns are very similar across both genders—Money Transfers and Service Stations lead overall volume through frequent, smaller payments. Meanwhile, Wholesale Clubs account for the biggest single purchases ($2,680.80 for females and $1,570.60 for males).
+> 💡 **Key Takeaway:** Spending patterns are very similar across both genders—Money Transfers and Service Stations lead overall volume through frequent, smaller payments. Meanwhile, Wholesale Clubs account for the biggest single purchases ($2,680.80 for females and $1,570.60 for males). 
 
 
 ---
 
-### 5. Dormant Card Detection (Zero-Transaction Cards)
+### 5. Cards with No Recorded Transaction History
 **Business Question:** Which issued cards in the system have never been used for any transaction? Group these dormant cards by card brand and card type, and calculate their total unused credit limit.
 
 <details>
